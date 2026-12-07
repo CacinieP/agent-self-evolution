@@ -42,6 +42,10 @@
 | [TT-SI](./2024-tt-si) | 2025 | 测试时自我改进,自生成经验提升后续表现 | Model+Context · Test-time · 自评自改 |
 | [AutoRule](./2024-autorule) | 2025 | 从推理链提取规则构造奖励,改进偏好学习 | Model · 规则奖励 · 偏好优化 |
 | [GENOME](./2024-genome) | 2025 | 遗传/群体进化直接优化 LLM 权重参数 | Model(参数) · Evolutionary · 无梯度 |
+| [Evolve to Learn](./2026-evolve-to-learn) | 2026 | 按梯度对齐度筛经验再自蒸馏:否证"测试涨=值得学" | Model · OPSD · 经验筛选 |
+| [Progressive Experience Evolution](./2026-progressive-experience-evolution) | 2026 | 经验抽取→演化→内化三段式,补齐两范式间的中间层 | Model+Context · Inter |
+| [Next-Gen Agentic RL Systems](./2026-agentic-rl-systems) | 2026 | 生产级自进化是基础设施问题:数据/环境/训练-部署闭环 | Model+Arch · Agentic RL |
+| [Skill Self-Play](./2026-skill-self-play) | 2026 | 技能当课程 + 验证器,自对弈扩任务空间而不失可验证性 | Model+Tool · Self-Play |
 
 ## 📝 What: Context(上下文:记忆 + Prompt)
 
@@ -66,6 +70,12 @@
 | [ACE](./2024-ace) | 2024 | 后向推理自动生成高质量思维链 | Context(Prompt)+Model · Intra · ICL · 自修正 |
 | [SiriuS](./2024-sirius) | 2024 | 协同指令理解与自我精化,无需外部反馈 | Context(Prompt)+Model · SFT · 协同自精化 |
 | [ICRL Prompting (Reward Is Enough)](./2024-icrl) | 2025 | 多轮提示让 LLM 在上下文内做 RL 自我改进 | Context/Prompt · Intra · 上下文 RL |
+| [Mem-∞](./2026-mem-infinity) | 2026 | 记忆嵌入模型端到端演化,长期记忆搬进参数 | Context(Memory→参数) |
+| [Memory as Belief](./2026-memory-as-belief) | 2026 | 用贝叶斯信念给记忆估值,治跨上下文负迁移 | Context(Memory) · 估值 |
+| [STRATA](./2026-strata) | 2026 | 分层结构化经验图 + 去重遗忘,专治负迁移 | Context(Memory) · 结构化 |
+| [Locally Verified Memory](./2026-locally-verified-memory) | 2026 | 反事实重放做记忆准入:成功经验也可能有害 | Context(Memory) · 准入验证 |
+| [MemRSI](./2026-memrsi) | 2026 | 记忆策略与 harness 递归协同进化,治收益平台化 | Context(Memory)+Arch · RL |
+| [Memory Evolution Failure Modes](./2026-memory-evolution-failure-modes) | 2026 | 用独立证据拆穿"评测定位—编辑修复—保留"三假设 | Context(Memory) · 失效诊断 |
 
 ## 🔧 What: Tool(工具创造 / 掌握 / 选择)
 
@@ -81,6 +91,13 @@
 | [ToolMem](./2025-toolmem) | 2025 | 工具调用结果编码为可检索记忆 | Tool(Select)+Memory · Inter · ICL |
 | [DRAFT](./2024-draft) | 2024 | 动态检索+微调工具描述,优化工具使用策略 | Tool(Refinement) · Intra · ICL |
 | [Live-SWE-Agent](./2024-live-swe-agent) | 2024 | 真实环境持续自进化 SWE Agent | Tool+Model · RL · 持续改进 |
+| [EvoSkill](./2026-evoskill) | 2026 | 技能层自动发现与精炼(模型无关的可复用单元) | Tool(Skill) · 迭代进化 |
+| [Skill-V](./2026-skill-v) | 2026 | 可验证技能库:入库验证 + 旧技能定期复审 | Tool(Skill) · 验证门控 |
+| [Selm](./2026-selm) | 2026 | 技能库级管理:检索/更新/合并/淘汰一起做 | Tool(Skill) · 库管理 |
+| [AutoSkill](./2026-autoskill) | 2026 | 从对话沉淀个性化技能,跨会话累积能力 | Context+Tool · 经验驱动 |
+| [Memento-Skills](./2026-memento-skills) | 2026 | Agent 自设计 Agent,技能=可演化 markdown | Tool+Arch · 无参数更新 |
+| [MDSKILL](./2026-mdskill) | 2026 | 多视角蒸馏清洗技能记忆后再内化,抗噪音 | Model+Tool · OPSD |
+| [SkillFlow](./2026-skillflow) | 2026 | 技能发现/修复/库一致性基准(20 族 166 任务) | Tool(Skill) · Benchmark |
 
 ## 🏗 What: Architecture(单 / 多 Agent 系统级进化)
 
@@ -106,6 +123,11 @@
 | [AutoFlow](./2024-autoflow) | 2024 | 迭代自动生成并精化自然语言 Agent 工作流 | Arch/Workflow · 迭代生成 |
 | [Trace (OptoPrime)](./2024-trace) | 2024 | 工作流当计算图,执行轨迹+反馈做"文字自动微分" | Arch/Workflow · 反馈优化 |
 | [MAS-Zero](./2024-mas-zero) | 2025 | 零监督自反思生成多 Agent 系统设计 | Arch(Multi) · 自反思 · 零监督 |
+| [RuHarness](./2026-ruharness) | 2026 | rubric 与 harness 协同进化,治"评委落后于选手" | Arch(harness) · 自评校准 |
+| [Darwin-Claw](./2026-darwin-claw) | 2026 | 按环境整合经验,受控更新替代无脑注入轨迹 | Arch+Context · 经验整合 |
+| [OpenKAGE](./2026-openkage) | 2026 | Agent 群体开放式终身学习,知识在组内流动 | Arch(Multi) · 群体进化 |
+| [CoEvolve (MAS)](./2026-coevolve-mas) | 2026 | 反事实归因解"记忆—协作"错位进化 | Arch(Multi)+Context |
+| [Skill-Policy Co-evolution Trap](./2026-skill-policy-coevolution-trap) | 2026 | 技能库漂移快于策略重训:部署后才暴露的协同进化陷阱 | Tool+Model · 漂移鲁棒 |
 
 ## 🛡 What: Safety(自进化特有的安全 / 对齐风险)
 
@@ -115,6 +137,11 @@
 | [ST-WebAgentBench](./2024-st-webagentbench) | 2024 | Web Agent 安全可信评测:375 任务 + 3057 策略 | Safety · Web · Benchmark |
 | [SPC](./2025-spc) | 2025 | 一致性正则化约束自博弈,防止策略退化 | Model · RL · 一致性正则 |
 | [TrustAgent](./2024-trustagent) | 2024 | 预训练/提示/控制三模块全流程安全增强 | Safety · 训练-推理-执行 |
+| [Skill Misevolution](./2026-skill-misevolution) | 2026 | 技能固化不安全流程,后续良性任务重演伤害(SkillMisevo-Gym) | Safety · Tool |
+| [SafeEvolve](./2026-safe-evolve) | 2026 | 安全经验同时驱动 harness 与策略协同进化 | Safety · Harness-Policy |
+| [Experience Backdoor](./2026-experience-backdoor) | 2026 | 投毒"进化任务"→ Agent 自己把后门写进技能 | Safety · 数据投毒 |
+| [Privacy in Self-Evolving Agents](./2026-privacy-self-evolving) | 2026 | 记忆准入/释放/撤回治理:"不再用"≠"已忘记" | Safety/Privacy · Memory |
+| [Self-Evolve Safely](./2026-self-evolve-safely) | 2026 | 多模态误进化五维检测 + 更新前拦截 | Safety · 不确定性/意图 |
 
 ## 🏥 What: Specialized Domain(专属域自进化)
 
@@ -148,6 +175,8 @@
 | [AdaPlanner](./2024-adaplanner) | 2023 | Web | 反馈驱动闭环规划,执行中动态重规划 |
 | [MathVC](./2024-mathvc) | 2024 | Education | LLM 模拟师生多角色虚拟数学课堂 |
 | [UI-Genie](./2024-ui-genie) | 2025 | GUI/Mobile | 自生成指令+自反思迭代提升移动 GUI Agent |
+| [IRTIQA](./2026-irtiqa) | 2026 | General/多语言 | 进化收益能否从英文迁移到乌尔都语/语码混用 |
+| [SE-GA](./2026-se-ga) | 2026 | GUI | 三层记忆(TTME)+ 迭代自改进的 GUI Agent(ICML 2026) |
 
 ## 📖 Surveys(综述)
 
@@ -155,6 +184,8 @@
 |---|---|---|
 | [A Survey on Self-Evolution of LLMs](./2024-survey-self-evolution-llm) | 2024 | 早期 LLM 自进化综述(自反馈/自训练/自评测) |
 | [A Survey of Self-Evolving Agents](./2025-survey-self-evolving-agents) | 2025 | **本仓库 TAXONOMY 主骨架**(What/When/How/Where) |
+| [A Comprehensive Survey of Self-Evolving AI Agents](./2025-comprehensive-survey-self-evolving) | 2025 | 反馈闭环四组件(输入/系统/环境/优化器),优化器视角 |
+| [Self-Evolving Agents as Dynamic Graph Transformation](./2026-dynamic-graph-survey) | 2026 | 动态图视角:节点/边/子图/跨组件协同演化 |
 
 ## 📊 Benchmarks(评测基准)
 
@@ -172,6 +203,10 @@
 | [MLE-Bench](./2025-mle-bench) | 2025 | Coding | 75 个 Kaggle 竞赛端到端评测 |
 | [SwarmBench](./2025-swarmbench) | 2025 | Multi-Agent | LLM 群体智能五类任务评测 |
 | [LTMBenchmark (GoodAI)](./2025-ltmbenchmark) | 2024 | General/Memory | 动态对话式长期记忆与持续学习评测 |
+| [SkillFlow](./2026-skillflow) | 2026 | General/Skill | 技能发现-修复-库一致性(20 族 166 任务) |
+| [Trust-Memevo (TAME)](./2026-tame) | 2026 | General/Memory | 良性进化下的可信度漂移 |
+| [SkillMisevo-Gym](./2026-skill-misevolution) | 2026 | General/Skill | 会话清空但保留技能库,分离归因技能污染 |
+| [IRTIQA](./2026-irtiqa) | 2026 | 多语言 | 进化收益的跨语言(Urdu/混用)迁移 |
 
 ---
 
