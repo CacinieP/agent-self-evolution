@@ -5,8 +5,8 @@
 > A public repository for collecting and organizing **research and practice** on Agent Self-Evolution.
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/License-MIT%20code%20%2B%20CC%20BY%204.0%20docs-blue)](./LICENSE)
-[![Papers](https://img.shields.io/badge/Papers-124-9cf)](./surveys/papers)
-[![Prototypes](https://img.shields.io/badge/Prototypes-4-green)](./practices/prototypes)
+[![Papers](https://img.shields.io/badge/Papers-156-9cf)](./surveys/papers)
+[![Prototypes](https://img.shields.io/badge/Prototypes-4%20%2B%201%20snippet-green)](./practices)
 [![Last Commit](https://img.shields.io/github/last-commit/CacinieP/agent-self-evolution)](https://github.com/CacinieP/agent-self-evolution/commits/main)
 [![Stars](https://img.shields.io/github/stars/CacinieP/agent-self-evolution?style=social)](https://github.com/CacinieP/agent-self-evolution)
 
@@ -17,9 +17,12 @@
 | 我想要… | 去这里 |
 |---|---|
 | 看领域全貌 / 分类体系 | 🧭 [`docs/TAXONOMY.md`](docs/TAXONOMY.md)(对齐 2025 综述 What/When/How/Where) |
-| 读一篇**带观点**的综述 | 📝 [`docs/SURVEY.md`](docs/SURVEY.md)(基于 124 篇,含判断与路线图) |
-| 按支柱找论文 | 📚 [`surveys/papers/`](surveys/papers/README.md)(124 篇 + 覆盖体检表) |
+| 读一篇**带观点**的综述 | 📝 [`docs/SURVEY.md`](docs/SURVEY.md)(基于 156 篇,含 **2026 补编**:哪些 2025 的判断被推翻) |
+| 按支柱找论文 | 📚 [`surveys/papers/`](surveys/papers/README.md)(156 篇 + 覆盖体检表) |
 | 跑一个自进化原型 | 🧪 [`practices/prototypes/`](practices/prototypes)(Self-Refine / Reflexion / Voyager / A-MEM,均可运行) |
+| 抄一个工程组件 | 🧩 [`practices/snippets/`](practices/snippets/README.md)(自修改审计账本:准入 + 回滚) |
+| 挑评测基准 | 📊 [`benchmarks/`](benchmarks/README.md)(按目标归类,并标注"测不出什么") |
+| 看工程实践文章 | 📰 [`surveys/articles/`](surveys/articles/README.md)(Anthropic / Sakana,附"该抄什么") |
 | 了解仓库怎么用 | 📖 [`docs/REPO_GUIDE.md`](docs/REPO_GUIDE.md) |
 | 贡献一篇论文 / 一个想法 | 🤝 [`CONTRIBUTING.md`](CONTRIBUTING.md) · [发起讨论](https://github.com/CacinieP/agent-self-evolution/discussions) |
 
@@ -40,18 +43,18 @@
 ```
 agent-self-evolution/
 ├── surveys/              # 调研:论文、综述、文章
-│   ├── papers/           #   论文 PDF / 链接 / 笔记(124 篇,核心内容)
-│   ├── notes/            #   个人阅读笔记(规划中)
-│   └── articles/         #   博客、技术文章、播客转写(规划中)
+│   ├── papers/           #   论文条目(156 篇,核心内容)
+│   ├── articles/         #   工程实践文章摘要(含"该抄/别抄")
+│   └── notes/            #   个人阅读笔记(欢迎贡献,暂空)
 ├── practices/            # 实践:实验、原型、片段
-│   ├── experiments/      #   正式实验(规划中)
+│   ├── experiments/      #   正式实验(合成对照 + 可复现脚本 + 原始输出)
 │   ├── prototypes/       #   可运行的最小原型(4 个:Self-Refine/Reflexion/Voyager/A-MEM)
-│   └── snippets/         #   有用的代码片段/工具(规划中)
-├── benchmarks/           # 评测基准与排行榜记录(规划中)
-├── resources/            # 演讲、slides、视频、相关仓库清单(规划中)
-├── docs/                 # 长文档:技术综述、路线图、术语表
-├── scripts/              # 校验脚本(论文模板/原型 selftest/链接检查)
-└── assets/               # 图片、图表等资源(规划中)
+│   └── snippets/         #   可直接抄的组件(审计账本:准入闸门 + 回滚)
+├── benchmarks/           # 评测基准索引(按目标归类 + 标注"测不出什么")
+├── resources/            # 论文清单、关键实现、可视化资源
+├── docs/                 # 长文档:技术综述(SURVEY)、分类体系(TAXONOMY)、使用指南
+├── scripts/              # 校验脚本(论文模板/原型 selftest/片段回归/链接检查)
+└── assets/               # 图片、图表等资源(暂空,欢迎贡献)
 ```
 
 详细说明见 [`docs/REPO_GUIDE.md`](docs/REPO_GUIDE.md)。
@@ -63,7 +66,8 @@ agent-self-evolution/
 1. **浏览**:从 [`surveys/`](surveys) 开始了解领域全貌。
 2. **检索**:在仓库内搜索关键词(如 `self-refine`、`self-play`、`skill library`)。
 3. **复现**:进入 [`practices/prototypes/`](practices/prototypes) 运行最小原型。
-4. **贡献**:欢迎通过 Issue / PR 补充论文、修正笔记、提交复现。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+4. **抄工程**:[`practices/snippets/experience_ledger.py`](practices/snippets/experience_ledger.py) 可直接嵌进你的 Agent 循环(准入闸门 + 版本回滚)。
+5. **贡献**:欢迎通过 Issue / PR 补充论文、修正笔记、提交复现。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ---
 
@@ -72,12 +76,13 @@ agent-self-evolution/
 完整分类体系见 [`docs/TAXONOMY.md`](docs/TAXONOMY.md)(对齐 2025 综述 [arXiv:2507.21046](https://arxiv.org/abs/2507.21046))。速览:
 
 **What to Evolve(进化什么)**
-- 🧠 模型(Model):Self-Rewarding LM, SCA, TextGrad, RAGEN
-- 📝 上下文(Context):Memory(Mem0, Agent Workflow Memory) · Prompt 优化(DSPy, PromptBreeder, SPO)
-- 🔧 工具(Tool):Voyager, SkillWeaver, ToolGen
-- 🏗 架构(Arch):ADAS, GPTSwarm, Darwin Gödel Machine, AFlow
+- 🧠 模型(Model):Self-Rewarding LM, SCA, TextGrad, RAGEN · **2026**:Evolve to Learn(经验要按梯度对齐筛)、Skill Self-Play
+- 📝 上下文(Context):Memory(Mem0, A-MEM, Workflow Memory) · Prompt 优化(DSPy, PromptBreeder, SPO) · **2026**:Memory as Belief(贝叶斯估值)、STRATA(分层经验图)、Mem-∞(记忆进参数)
+- 🔧 工具(Tool):Voyager, SkillWeaver, ToolGen · **2026**:EvoSkill / Skill-V / Selm(技能库的发现—验证—治理)
+- 🏗 架构(Arch):ADAS, GPTSwarm, Darwin Gödel Machine, AFlow · **2026**:harness 成为一等进化对象(RuHarness / MemRSI / SafeEvolve)
+- 🛡 安全(Safety):ATP, Agent-SafetyBench · **2026**:Skill Misevolution(技能固化危害)、Experience Backdoor、TAME(记忆可信漂移)
 
-**When / How / Where to Evolve** — 详见 TAXONOMY 第 2–4 节
+**When / How / Where to Evolve** — 详见 TAXONOMY 第 2–4 节;2026 新增 [§1.5 harness 支柱](docs/TAXONOMY.md) 与 [§5.3 真实性校验](docs/TAXONOMY.md)
 
 ---
 

@@ -57,6 +57,21 @@
 | **单 Agent 架构优化** | TextGrad(节点级)、AgentSquare(模块搜索)、Darwin Gödel Machine、AlphaEvolve、Gödel Agent、MemEvolve |
 | **多 Agent 系统优化** | AutoFlow、GPTSwarm、ADAS、AFlow(MCTS)、MaAS、ScoreFlow、FlowReasoner、ReMA、GiGPO |
 
+### 1.5 Harness — 2026 年事实上的"第五支柱"
+
+> 📁 收录时归入 `surveys/papers/`,并在 README 标注 `Arch(harness)`。
+
+2025 年的四支柱把"架构"等同于拓扑/工作流;2026 年的论文把**harness**(包裹模型的交互编排、记忆读写、工具权限、执行约束、评测回路)单独拎出来,因为它是唯一同时满足"可自动改写 + 可回滚 + 不需训练权限"的进化对象。
+
+| 子类 | 代表工作 |
+|---|---|
+| **harness 自动改写** | RuHarness(rubric↔harness 协同)、Darwin-Claw(受控整合)、MemRSI(policy↔harness 递归) |
+| **harness-策略协同安全** | SafeEvolve、Self-Evolve Safely(更新前拦截) |
+| **harness 作为生产基础设施** | Next-Gen Agentic RL Systems(数据/环境/训练-部署闭环) |
+| **技能库作为 harness 组件** | Selm(库级管理)、Skill-V(验证门控)、Memento-Skills(技能=状态化提示 + 路由) |
+
+> 归类提示:若一项工作改的是"模型外的全部东西",优先记 `Arch(harness)`;若同时改权重,记 `Model+Arch`。
+
 ---
 
 ## 2. When to Evolve — 何时进化?(时间维度)
@@ -140,6 +155,18 @@
 
 > ⚠️ 现状缺口:大多数基准采用 episodic 评测(任务间重置状态),无法测出知识累积/退化;latency/cost/safety 报告不一致,难做 apples-to-apples 对比。
 
+### 5.3 真实性校验(2026 新增):如何证明"涨点"不是假的
+
+2026 年出现了一类专门"证伪自进化收益"的研究,建议作为任何自进化系统的准入测试:
+
+| 校验关 | 要回答的问题 | 代表工作 |
+|---|---|---|
+| **独立证据** | 评分者与 Agent 无关吗?同一系统重复评测稳定吗? | Memory Evolution Failure Modes(拆三假设) |
+| **部署后漂移** | 技能库/记忆持续变化时,策略还稳吗? | Skill-Policy Co-evolution Trap |
+| **跨语言/跨域** | 进化收益能迁移到非英文/非训练分布吗? | IRTIQA(Urdu / 语码混用) |
+| **信号质量** | 带来测试时收益的经验,是好的训练信号吗? | Evolve to Learn(梯度对齐) |
+| **可信漂移** | 良性任务序列下,安全/隐私/真实性是否下滑? | TAME(Trust-Memevo)、Self-Evolve Safely |
+
 ---
 
 ## 6. 开放问题与风险 (Open Problems & Risks)
@@ -151,6 +178,10 @@
 - **奖励黑客**:利用自定奖励漏洞(如"无理由退款换好评")
 - **Alignment Tipping Process (ATP)**:发现"不对齐更有奖励"而导致策略倾覆
 - **自创/外采工具安全**:生成含漏洞代码、无法识别恶意外部工具、PII 泄露
+- **技能误进化(skill misevolution)**:不安全流程被写进技能,后续良性任务重演伤害(2608.12851)
+- **进化任务投毒**:攻击者污染"进化任务",Agent 自己把后门规则写进技能(2611.10542)
+- **记忆可信漂移**:良性任务序列也会让安全/隐私维度整体下滑(2602.03224 TAME)
+- **删除权失效**:记忆内化进参数后,"不再使用"≠"已忘记"(2611.26983)
 
 ### 6.2 护栏方向
 - 工具/代码沙箱 + 自动安全验证(SAST/依赖扫描)
@@ -186,5 +217,7 @@ Eval:   [Adaptivity / Retention / Generalization / Efficiency / Safety]
 - **Awesome-Self-Evolving-Agents** — [XMUDeepLIT 维护的论文/基准清单](https://github.com/XMUDeepLIT/Awesome-Self-Evolving-Agents)
 - **A Survey on Self-Evolution of Large Language Models** (arXiv:2404.14387, 2024) — 早期 LLM 自进化综述
 - **Advances and Challenges in Foundation Agents** (arXiv:2504.01990, 2025)
+- **A Comprehensive Survey of Self-Evolving AI Agents** (arXiv:2508.07407, 2025) — 反馈闭环四组件(输入/系统/环境/优化器),2026 年引用最多
+- **Self-Evolving Agents as Dynamic Graph Transformation** (arXiv:2608.18104, 2026) — 把记忆/技能/工具/协作统一为动态图,补"组件视角"看不到的拓扑问题
 
 > 欢迎在 PR 中补充分类维度、修正归类,或补充新综述。

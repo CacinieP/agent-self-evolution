@@ -1,6 +1,6 @@
 # Agent 自进化:从"工具使用者"到"自我改写者"
 
-> 一篇基于本仓库 124 篇文献的**带观点**综述。
+> 一篇基于本仓库 **156 篇**文献的**带观点**综述(2026-12-07 补录 32 篇后更新,新增判断见 [§6 2026 补编](#6-2026-补编2026-12-07加更))。
 > 分类体系与四维框架主要参照 [A Survey of Self-Evolving Agents (2025)](../surveys/papers/2025-survey-self-evolving-agents),配套索引见 [`TAXONOMY.md`](./TAXONOMY.md) 与 [`../surveys/papers/README.md`](../surveys/papers/README.md)。
 >
 > 本文不止罗列方法,更试图回答:**这门技术真正的分水岭在哪?哪些是噪音,哪些是信号?**
@@ -137,7 +137,73 @@
 
 ---
 
-## 6. 一句话总结
+## 6. 2026 补编(2026-12-07 加更)
+
+补录 32 篇 2026 年文献后,上一节的三条判断需要修订,并新增两条。**这一节是本文最重要的部分**——它记录的是"哪些 2025 年的直觉被 2026 年的证据推翻了"。
+
+### 6.1 战场转移:从"改模型"到"改 harness"
+
+2025 年我们讨论 In-Context 还是 Weight;2026 年的主流讨论变成了 **harness**(交互编排、记忆、工具、执行约束这一层)该不该被自动改写:
+
+- [RuHarness](../surveys/papers/2026-ruharness):harness 一轮轮变强后,静态 rubric 就测不出新弱点——**评委也必须一起进化**。
+- [MemRSI](../surveys/papers/2026-memrsi):策略变强后剩余失败模式会漂移,固定的 harness 会把优化目标锁死在旧问题上。
+- [SafeEvolve](../surveys/papers/2026-safe-evolve):安全性同时由基座模型与 harness 决定,只改一边必然漏。
+- [Darwin-Claw](../surveys/papers/2026-darwin-claw):把"进化"从"生成更多轨迹"收缩为"整合得更可控"。
+
+> **判断**:harness 是 2026 年的主战场,因为它同时满足三件事——可回滚、可审计、不需要训练权限。对绝大多数工程团队,"把 harness 版本化并允许自动改写"比"微调模型"更现实。
+
+### 6.2 技能成为独立优化对象(并长出生命周期治理)
+
+[EvoSkill](../surveys/papers/2026-evoskill) 把优化目标放在"技能"这一层(模型无关、可复用),随后半年内演化出 v2 与 S1 两个分支。但光"生成技能"不够,于是出现了治理:
+
+| 问题 | 2026 的答案 |
+|---|---|
+| 技能越攒越多、越难用 | [Selm](../surveys/papers/2026-selm):库级检索/更新/合并/淘汰 |
+| 旧技能边界写错了没人改 | [Skill-V](../surveys/papers/2026-skill-v):入库验证 + 定期复审 |
+| 技能库漂移快于策略重训 | [Skill-Policy Co-evolution Trap](../surveys/papers/2026-skill-policy-coevolution-trap):把漂移鲁棒性写进评测 |
+| 考不出"会不会造技能" | [SkillFlow](../surveys/papers/2026-skillflow):20 族 166 任务,考发现/修复/库一致性 |
+
+### 6.3 记忆:从"能不能存"到"值多少、该不该留"
+
+2025 年记忆线的叙事是"存得更多、检索更准";2026 年转成**估值与准入**:
+
+- [Memory as Belief](../surveys/papers/2026-memory-as-belief):按证据量做贝叶斯更新,而不是历史命中率。
+- [Locally Verified Memory](../surveys/papers/2026-locally-verified-memory):反事实重放同一决策步,证明"成功经验也可能有害"。
+- [STRATA](../surveys/papers/2026-strata):分层经验图 + 去重遗忘,正面处理负迁移。
+- [Mem-∞](../surveys/papers/2026-mem-infinity):把记忆搬进参数(1B/4B),甩掉手工脚手架——也顺带把"可删除性"推成了难题。
+
+### 6.4 "涨点是否真实"本身成了研究对象
+
+这是 2026 年最值得鼓掌的变化:开始有人**专门证明自进化的收益是假的**:
+
+- [Memory Evolution Failure Modes](../surveys/papers/2026-memory-evolution-failure-modes):用与 Agent 无关的独立证据,拆穿自进化记忆循环的三个假设(评测能定位、编辑能修好、修好能保留)。
+- [Skill-Policy Co-evolution Trap](../surveys/papers/2026-skill-policy-coevolution-trap):现有评测只测"交付时快照",部署后技能漂移的崩塌完全测不到。
+- [IRTIQA](../surveys/papers/2026-irtiqa):英文上进化的收益,迁移到乌尔都语/语码混用后要打折——**跨语言迁移不能想当然**。
+- [Evolve to Learn](../surveys/papers/2026-evolve-to-learn):能提升测试时表现的经验,未必是好训练信号。
+
+> **判断**:阅读这类论文的成本很低、收益极高。任何自进化系统的评测方案,都应先过一遍"独立证据 + 部署后漂移 + 跨语言/跨域"这三关。
+
+### 6.5 安全:误进化从"模型层"下沉到"技能与记忆层"
+
+2025 年的警示是 ATP(对齐倾覆),2026 年的证据更具体、更工程化:
+
+- [Skill Misevolution](../surveys/papers/2026-skill-misevolution):一次不安全任务的流程被写成技能,后续良性任务重演伤害(SkillMisevo-Gym 可分离归因)。
+- [Experience Backdoor](../surveys/papers/2026-experience-backdoor):攻击者只需投毒"进化任务",Agent 会自己把后门规则写进技能。
+- [Self-Evolve Safely](../surveys/papers/2026-self-evolve-safely):多模态 Agent 的五维可信漂移检测 + **更新前拦截**。
+- [TAME](../surveys/papers/2026-tame):良性任务序列本身就会让记忆误进化,需信任门控。
+- [Privacy in Self-Evolving Agents](../surveys/papers/2026-privacy-self-evolving):**"不再使用"不等于"已忘记"**——记忆被内化进参数后,撤回成本陡增。
+
+### 6.6 对 §5 三条判断的修订
+
+1. **"记忆是 ROI 最高的落地点"** —— 方向仍成立,但"加记忆=变强"已被证伪。修订为:**记忆的 ROI 取决于估值与准入机制**,没有反事实验证或贝叶斯估值的记忆层,三个月内必然变差(§6.3 / §6.4)。
+2. **"可验证奖励 + 混合进化最稳"** —— 仍成立,并补一条:**经验要先过"梯度/因果"筛选再内化**([Evolve to Learn](../surveys/papers/2026-evolve-to-learn) / [MDSKILL](../surveys/papers/2026-mdskill)),否则混合进化会把噪音蒸馏进参数。
+3. **"架构自进化(Gödel 类)短期别碰生产"** —— 仍成立,但边界要挪一格:**harness 级的自动改写已经在生产边缘**([SafeEvolve](../surveys/papers/2026-safe-evolve)、[RuHarness](../surveys/papers/2026-ruharness))。危险的不是"自动化"本身,而是"没有独立证据 + 没有回滚"的自动化。
+4. **(新增)** 只做 In-Context 也能有真实增益的地方,是**技能库**,不是 prompt。
+5. **(新增)** 中文/多语言场景不能默认继承英文结论,目前只有 [IRTIQA](../surveys/papers/2026-irtiqa) 一篇正面研究,这是本仓库读者最该补的空白。
+
+---
+
+## 7. 一句话总结
 
 > Agent 自进化的本质,是把**学习循环**从"人类标注 → 训练 → 部署"的线性流水,变成 Agent **自己驱动的闭环**。这个闭环的上限取决于奖励信号的质量,下限取决于安全护栏的强度,而它真正的价值——**持续变强而非单点变强**——至今还没有合格的尺子来量。
 
